@@ -1,0 +1,9 @@
+scenario,score,value_ratio,norm_distance,norm_bytes,convergence_s,leader_election_s,penalty,cap_tasks_done,cap_tasks_total,total_dist_m,total_bytes
+S1,0.413,0.98,0.6217,0.0036,None,None,0.05,0,0,33570.0,257151
+S2,0.3953,0.9688,0.6724,0.0073,None,None,0.05,0,0,36312.0,262416
+S3,0.2416,0.7424,0.7541,0.0153,None,None,0.05,0,0,33935.0,274783
+S4,0.1843,0.661,0.8089,0.0025,None,None,0.05,0,0,50960.0,354399
+S5,0.2645,0.8209,0.886,0.0042,None,None,0.05,0,0,47844.0,301195
+S6,0.0433,0.5,0.7791,0.0044,None,None,0.1,0,0,42072.0,315559
+S7,0.04,0.4348,0.8496,0.0048,None,None,0.05,10,14,45876.0,345533
+AVERAGE,0.22599999999999998
