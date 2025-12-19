@@ -244,7 +244,7 @@ class Agent:
         # Separate tasks by type
         
         if any(task.get('cap') for task in tasks):
-                normal_tasks = []
+            normal_tasks = []
     
         capability_tasks = []
         normal_tasks = []
