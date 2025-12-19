@@ -12,6 +12,8 @@ Pattern: agent_id % 3 determines capability
   1, 4, 7    -> lift1
   2, 5, 8    -> sea3
 """
+
+#benchmark
 import math
 
 def dist(ax, ay, bx, by):
