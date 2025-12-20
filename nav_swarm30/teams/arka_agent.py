@@ -35,12 +35,6 @@ class Agent:
         self.current = None
         self.cap_mode = False   # NEW: lock agent to capability-only once acquired
         self.last_sent_bundle = set()
-
-        
-        
-        
-
-        
         # Leader (S6)
         self.is_leader = (agent_id == 0)
         self.term = 0
@@ -85,7 +79,7 @@ class Agent:
         time_available = task['deadline'] - current_time
         
         # 8% safety margin
-        return total_time < time_available * 0.92
+        return total_time < time_available * 0.93
     
     def calculate_task_bid(self, task, current_time, x, y):
         """
@@ -102,7 +96,7 @@ class Agent:
         
         distance = dist(x, y, task['x'], task['y'])
         
-        if task.get('cap') and distance > 900:
+        if task.get('cap') and distance > 600:
             return -1e10
         
         if not self.task_is_reachable(task, current_time, x, y):
@@ -120,15 +114,15 @@ class Agent:
         # BID COMPONENTS (tuned for maximum score)
         
         # 1. VALUE (60% of score) - exponential preference
-        value_component = (task['value'] ** 1.75) * 10.0
+        value_component = (task['value'] ** 1.74) * 10.0
         
         # 2. DISTANCE (20% of score) - strong minimization
-        distance_component = 3200.0 / (distance + 30.0)
+        distance_component = 10.0 / (distance + 30)
         if task.get('cap'):
             distance_component *= 1.15
         
         # 3. URGENCY - exponential near deadline
-        urgency_component = 1.0 + (15.0 / (slack_time + 0.1))
+        urgency_component = 1.3 + (15.0 / (slack_time + 0.1))
         
         # 4. CAPABILITY MULTIPLIER (S7 CRITICAL)
         # Tasks requiring capabilities are underserved
@@ -143,7 +137,7 @@ class Agent:
                 return -1e10
         else:
             # Normal task - no special treatment
-            capability_multiplier = 1.0
+            capability_multiplier = 1
         
         # 5. LOAD BALANCING
         load_factor = 1.0 / (1.0 + len(self.my_tasks) * 0.1)
@@ -306,6 +300,13 @@ class Agent:
             
             for task in normal_tasks:
                 task_id = task['id']
+                
+                if task['deadline'] - current_time < 20:
+                    bid_value = self.calculate_task_bid(task, current_time, x, y)
+                    if bid_value > 0:
+                        self.my_tasks[task_id] = bid_value
+                        self.world_bids[task_id] = (self.id, bid_value)
+                        continue
                 
                 # Check if someone else has much better bid
                 if task_id in self.world_bids:
