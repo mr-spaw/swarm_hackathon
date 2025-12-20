@@ -421,38 +421,46 @@ class Agent:
         self.world_bids = {tid: data for tid, data in self.world_bids.items() 
                           if tid in visible_task_ids}
     
+
+    # === TASK COMPLETION & CAP MODE UNLOCK ===
     def step(self, t, dt, self_state, tasks_visible, inbox):
         """Main control loop - called at 10 Hz"""
-        
-    # === TASK COMPLETION & CAP MODE UNLOCK ===
-        for task in tasks_visible:
-            if task.get('remaining', 1) <= 0:
-                tid = task['id']
-                self.completed.add(tid)
 
-            # 🔓 Unlock capability-only mode AFTER finishing cap task
-            if task.get('cap') is not None:
-                self.cap_mode = False
-        
-        # Update from messages
+    # === TASK COMPLETION & SAFE CAP MODE UNLOCK ===
+        if self.current:
+            tid = self.current['id']
+            for task in tasks_visible:
+                if task['id'] == tid and task.get('remaining', 1) <= 0:
+                # Mark completed
+                    self.completed.add(tid)
+
+                # Clear current target (CRITICAL)
+                    self.current = None
+                    break
+
+    # Soft unlock capability mode ONLY after finishing my task
+        if self.cap_mode and self.current is None:
+            self.cap_mode = False
+
+    # === MESSAGE HANDLING ===
         self.update_from_messages(inbox, t)
-        
-        # Leader election (S6)
+
+    # === LEADER ELECTION (S6) ===
         self.handle_leader_election(t)
-        
-        # Cleanup stale data
+
+    # === CLEANUP STALE TASKS ===
         self.cleanup_stale_data(tasks_visible)
-        
-        # Build task bundle (capability-aware)
+
+    # === TASK SELECTION ===
         self.build_task_bundle(tasks_visible, t, self_state['x'], self_state['y'])
-        
-        # Select target task
+
         target = self.select_target_task(tasks_visible)
-        
-        # Navigate
+
+    # === NAVIGATION ===
         vx, vy = self.navigate_to_target(self_state, target)
-        
-        # Generate messages
+
+    # === COMMUNICATION ===
         messages = self.create_messages(t)
-        
+
         return {"vx": vx, "vy": vy}, messages
+
