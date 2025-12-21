@@ -96,7 +96,7 @@ class Agent:
         
         distance = dist(x, y, task['x'], task['y'])
         
-        if task.get('cap') and distance > 600:
+        if task.get('cap') and distance > 650:
             return -1e10
         
         if not self.task_is_reachable(task, current_time, x, y):
