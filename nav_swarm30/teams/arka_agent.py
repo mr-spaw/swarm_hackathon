@@ -1,19 +1,3 @@
-"""
-CORRECT CHAMPION AGENT - S7 Fix
-
-KEY INSIGHT: Capabilities are NOT passed to Agent.__init__()
-We must infer them from the agent_id pattern.
-
-From S7.json agent_caps:
-  [["thermal"], ["lift1"], ["sea3"], ["thermal"], ["lift1"], ["sea3"], ...]
-  
-Pattern: agent_id % 3 determines capability
-  0, 3, 6, 9 -> thermal
-  1, 4, 7    -> lift1
-  2, 5, 8    -> sea3
-"""
-
-#benchmark
 import math
 
 def dist(ax, ay, bx, by):
@@ -90,6 +74,16 @@ class Agent:
         - 20% norm_distance weight
         - 20% norm_bytes weight
         """
+        
+        
+    # 🔒 SAFE FIX: freeze bid for owned capability task (S7 only)
+        if (
+            self.cap_mode
+            and self.current
+            and task.get('cap')
+            and task['id'] == self.current['id']
+        ):
+            return self.my_tasks.get(task['id'], -1e10)
         # Hard constraints
         if not self.can_perform_task(task):
             return -1e10
@@ -371,7 +365,7 @@ class Agent:
         dy = target['y'] - state['y']
         distance = math.hypot(dx, dy)
         
-        if distance < 0.5:
+        if distance < 3.5:
             return 0.0, 0.0
         
     

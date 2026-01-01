@@ -160,7 +160,7 @@ def run(scn, agent_cls, log_path, trace_path=None):
                             claim_version += 1
                 # Leader tracking
                 if isinstance(m, dict) and m.get("type")=="role" and m.get("role")=="leader":
-                    term = int(m.get("term", 0))
+                    term = int(m.get("term", 0))    
                     agent_id = int(m.get("agent", i))
                     # accept higher term or first leader if none
                     if term > current_term or current_leader is None:
@@ -302,7 +302,7 @@ def run(scn, agent_cls, log_path, trace_path=None):
         "norm_bytes": round(norm_bytes,4),
         "score": round(score,4),
         "convergence_s": None if conv_sec is None else round(conv_sec,2),
-        "leader_election_s": None if leader_election_s is None else round(leader_election_s,2),
+           "leader_election_s": None if leader_election_s is None else round(leader_election_s,2),
         "penalty": round(penalty,3),
         "cap_tasks_done": cap_tasks_done,
         "cap_tasks_total": cap_tasks_total,
