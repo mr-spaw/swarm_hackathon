@@ -372,6 +372,11 @@ class Agent:
         vx = (dx / distance) * self.speed
         vy = (dy / distance) * self.speed
         
+        if distance < 20.0:
+            scale = distance / 20.0
+            vx *= scale
+            vy *= scale
+        
         return vx, vy
     
     def create_messages(self, current_time):
