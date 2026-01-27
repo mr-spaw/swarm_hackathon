@@ -1,7 +1,7 @@
 
 # Distributed Swarm Algorithm
 
-**SWARMBENCH-30 (DTAR-Lite) Submission — Team Nerdos**
+**SWARMBENCH-30 (DTAR-Lite) Submission**
 
 This repository contains our submission for the **Swavlamban Innovathon 2025 – Development of Distributed Swarm Algorithm**, evaluated using the **SWARMBENCH-30 (DTAR-Lite)** benchmark.
 
