@@ -745,7 +745,7 @@ class Agent:
             
         Deceleration Zone:
             If distance < 20m, scale velocity proportionally.
-            Formula: v' = v × (d/20)
+            Formula: v' = v x (d/20)
             Effect: Smooth deceleration, reduces overshoot
             
         Performance Impact:

@@ -4,6 +4,7 @@ run_all.py — convenience runner for SWARMBENCH-30+ (S1..S7)
 Usage:
   python run_all.py --team teams/template_agent.py
   python run_all.py --team baselines/greedy_cbba.py --out results.csv
+  
 """
 import argparse, json, importlib.util, os
 from pathlib import Path
