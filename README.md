@@ -256,7 +256,7 @@ Returns:
 | Packet Loss | Stable up to 20%           |
 | Convergence | ~59s (within gate)         |
 
-**Average Score (S1–S7): ~0.556**
+**Average Score (S1–S7): 0.5664**
 
 ---
 
